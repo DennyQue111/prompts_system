@@ -8,6 +8,7 @@ This adapter records transport and runtime behavior for the `ai_image_video_gene
 - Do not substitute `/run/workflow/{workflow_id}` for this integration. RunningHub may publish either API type; follow the endpoint shown by the current published API export.
 - The backend app ID is configured as `RUNNINGHUB_PIKA_APP_ID` in `backend/.env`. Keep API keys and webhook tokens private; do not copy them into project prompts or logs.
 - The local route is `POST /api/runninghub/minimax-pika`. It accepts `prompt`, `reference_images`, `width`, `height`, `duration`, and `fps`; references are uploaded to RunningHub before task submission.
+- Project prompt files may use `@图片N` as readable aliases, but the RunningHub client forwards the prompt string verbatim. Before submitting through this route, convert each alias to MiniMax's native `<Picture N>` tag, keeping numbering aligned with `reference_images` order. Do not assume the local ComfyUI client's alias conversion also runs on the RunningHub path.
 - Include the configured `webhookUrl`; poll `GET /api/runninghub/tasks/{task_id}` until terminal status. On success this route downloads/caches returned video files under `caches/generation/exports/image_to_video/runninghub/`.
 
 ## Verified node mapping
