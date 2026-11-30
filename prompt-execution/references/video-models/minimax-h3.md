@@ -19,7 +19,8 @@ This file records **execution and input-binding behavior** for MiniMax H3. It do
 - Transparent foreground objects follow their depicted overlap: if the face sits behind a clear orb/glass, the model may show or refract it inside. Specify screen-space placement, relative size and a visible gap in both the storyboard and prompt; a negative line alone does not fix overlapping composition.
 - If the actual plate must be frame 0, use the supported Ref2VA + AddGuide first-frame path instead of Pika. Do not promise that prompt wording or plate-first ordering guarantees an exact opening under Pika.
 - Assign prompt labels to the actual ordered images; the exact MiniMax prompt text and label syntax are defined by Prompt Structure and the selected application's transport layer.
-- The storyboard supplies layout, action order and camera path; concept images supply identity/design and environment. Do not copy storyboard sheet layout, gutters, arrows or line-art rendering into the video.
+- **Storyboard never replaces concepts.** It supplies layout only: screen positions/relationships, action order and camera path. It is not an appearance authority for the character, creature/entity, props, costume, materials or environment. Always include the separate approved design concepts for every important character/entity/prop and the consistent location concept. In the prompt, state explicitly that storyboard controls only layout/movement and each concept controls the corresponding appearance; if they visually disagree, concepts win for design while the storyboard wins for blocking/camera. Do not let a storyboard's provisional dragon/body silhouette or line-art anatomy redesign the approved creature.
+- Do not copy storyboard sheet layout, gutters, arrows or line-art rendering into the video.
 
 ## Storyboard reference resolution (local Ref2VA app)
 
