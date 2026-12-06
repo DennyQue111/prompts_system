@@ -31,6 +31,12 @@ The request body uses `nodeInfoList`, `instanceType: "default"`, `usePersonalQue
 - A previous request to a stale/different published endpoint returned 124 frames at 8fps (15.5 seconds). If that output recurs, inspect the current app ID, endpoint type, and node mapping before another render; do not describe the duration as correctly applied.
 - Save the task ID, app ID, prompt, reference order, submitted duration/FPS, actual media metadata, and webhook-cached path in the shot record. Copy the video into the project's `sequence/video/{SHOT_ID}/` directory and verify the copied file.
 
+## Long-video batches
+
+- Follow the mandatory handoff workflow in [`../long-video-continuity.md`](../long-video-continuity.md). For each next batch, replace the already-covered storyboard opening image with the preceding **timeline-final clip's inspected tail frame**, then append only not-yet-covered storyboard images in narrative order. Do not include both the old storyboard image and its generated replacement as competing opening references.
+- This Ref2VA route uses ordered reference images and prompt conditioning; the first reference image guides the opening but is not a guaranteed hard first-frame lock. Explicitly describe continuation from the observed tail frame, then inspect the next clip's opening frames against it.
+- Keep `<Picture N>` numbering aligned with this per-batch reference list after replacing/reordering images. Extract the handoff frame only after the prior clip has been normalized/trimmed to its final timeline edit; record the handoff image and source clip in the batch manifest.
+
 ## Restart behavior
 
 After changing the backend implementation or `backend/.env` app ID, restart the backend so its loaded code/config matches the published API. Direct calls to RunningHub can be used for diagnosis, but production submissions should use the local route so its webhook and output caching behavior remain consistent.

@@ -11,6 +11,8 @@ The core problem this solves: reference images contain spatial and rendering evi
 
 ## Workflow (5 Steps)
 
+First choose the target layout by production stage. If the user is designing the whole property or building before shots exist, use a **site master plan** and/or separate floor plan/cutaway; do not default to HDR. Use **camera-station HDR** only for a named shot-planning station after site topology is known. A reference image does not reveal unseen geography: separate observed evidence from user-approved or clearly labeled design inference.
+
 ### Step 1: Source Observation — What the Image Actually Shows
 
 Describe ONLY what is objectively visible. Do not invent, do not embellish.
@@ -113,9 +115,17 @@ Define exactly WHAT environment is being extracted from the image:
 
 ---
 
-### Step 4: Spatial Deconstruction — 4-Direction HDR Views
+### Step 4: Spatial Deconstruction — Choose by Target Layout
 
-The HDR layout requires 4 directional views from the same standing position, each rotated 90°. Deconstruct the reference's space into a 360° understanding.
+#### A. Early site / compound design
+
+For a whole property, compound, campus, or homestead, extract only visible architectural/style evidence from the reference. Then translate the user's functional requirements into an explicitly proposed site topology: boundary, main building footprint, access, paths, outdoor zones, terrain, and adjacency. Do not infer a complete site from one façade image. Mark what is observed versus proposed. Use `master_plan_layout_instruction.md`.
+
+For rooms and interior adjacency, prepare separate floor plans; use a separate cutaway/axonometric image only when vertical organization or interior character is needed. Do not cram a plot plan, floor plan, and façade turntable into one sheet.
+
+#### B. Shot-planning camera-station HDR
+
+Use only when a specific shot's camera station is known and the near/middle/far environment around it needs clarification. Fix one exact ground point, camera height, lens, time, and environment state. Change only camera heading by 90° for each view: front 0°, right 90°, back 180°, left 270°. This is four directions from the same point, not four positions around a house/building. Use `hdr_layout_instruction.md`. If the available reference only shows a façade, label hidden directions as inferred rather than observed.
 
 #### Spatial Layer Map (for Panel 1 — 正面 0°)
 ```
@@ -135,16 +145,16 @@ Background (depth / vanishing point):
 - Dominant material & light quality: [...]
 ```
 
-#### Directional Views (Panels 2–4)
+#### Directional Views (Panels 2–4; same camera station)
 ```
-Panel 2 (右侧 90°) — right side view from same position:
-[What's visible 90° to the right — side walls, passages, lateral light sources, different building faces]
+Panel 2 (右侧 90°) — camera remains at the same shot station and turns right:
+[What's actually visible in this direction from the fixed point — nearby foreground, midground, distant background, occlusion and light sources. Do not move to reveal another building face.]
 
-Panel 3 (背面 180°) — opposite direction from same position:
-[What's behind — the approach path, rear of structures, reverse depth. Together with Panel 1, establishes the "entry/exit" spatial relationship]
+Panel 3 (背面 180°) — camera remains at the same shot station and turns around:
+[What's actually behind this camera point — approach path, foreground/midground/background and occlusion, only as supported by the site plan or labeled inference]
 
-Panel 4 (左侧 270°) — left side view from same position:
-[What's visible 90° to the left — mirrors Panel 2's coverage but from the other side]
+Panel 4 (左侧 270°) — camera remains at the same shot station and turns left:
+[What's actually visible in this direction from the fixed point; do not move around the building]
 ```
 
 **Rule for spatial deduction:** If the user wants the reference's STYLE but a DIFFERENT location's CONTENT, replace the geography/architecture with the target location while preserving the spatial composition logic (foreground→midground→background depth structure, camera angle, focal length feel) from the reference. Apply the same style treatment consistently across all 4 directional panels.
@@ -153,12 +163,12 @@ Panel 4 (左侧 270°) — left side view from same position:
 
 ### Step 5: Renderer-Neutral Output Prompt
 
-The final prompt, formatted for the supported image renderers image generation. Follow the panel layout defined in `hdr_layout_instruction.md` in this directory, but fill ALL content from Steps 1-4 observations and inferences.
+The final prompt follows the layout chosen in Step 4. For a site plan, use `master_plan_layout_instruction.md`; for a named shot-planning camera station, use `hdr_layout_instruction.md`. Do not force the HDR layout onto early site design.
 
 ```
 [Style preservation keywords from Step 2.6] +
 
-[Layout instruction: reference hdr_layout_instruction.md — 16:9 HDR 4-panel layout, 2×2 grid, equal panels, 28mm wide-angle, 90° rotation per panel] +
+[Layout instruction: selected layout; if camera-station HDR, specify one fixed station and 90° in-place rotations; if site design, specify one orthographic top-down master plan] +
 
 TOP-LEFT — 正面 0° (main establishing view):
 [Location type + narrative function] +
@@ -168,14 +178,14 @@ TOP-LEFT — 正面 0° (main establishing view):
 [Lived-in details: from Step 1] +
 [Scale reference: from Step 1]
 
-TOP-RIGHT — 右侧 90° (right side view from same position):
-[Step 4 Panel 2 — side walls, passages, lateral light sources, different building faces visible 90° to the right]
+TOP-RIGHT — 右侧 90° (same camera station, turn right):
+[Step 4 Panel 2 — actual foreground/midground/background in that direction; no camera relocation]
 
-BOTTOM-LEFT — 背面 180° (opposite direction from same position):
-[Step 4 Panel 3 — approach path, rear of structures, reverse depth. Entry/exit spatial relationship]
+BOTTOM-LEFT — 背面 180° (same camera station, turn around):
+[Step 4 Panel 3 — actual reverse direction and depth, supported by site topology or labeled inference]
 
-BOTTOM-RIGHT — 左侧 270° (left side view from same position):
-[Step 4 Panel 4 — left side environment, mirrors Panel 2's coverage from the other side]
+BOTTOM-RIGHT — 左侧 270° (same camera station, turn left):
+[Step 4 Panel 4 — actual environment in that direction; no camera relocation]
 
 [Style suffix with Step 2 keywords]
 ```
@@ -213,7 +223,7 @@ BOTTOM-RIGHT — 左侧 270° (left side view from same position):
 - **When to use this**: User uploads a reference image (MJ or other) and asks to extract/reproduce a location environment from it, or apply its visual style to a project location.
 - **When to use `core-t2i.md` instead**: User describes a location from imagination/script — no reference image provided.
 - **When to use `midjourney.md`**: User wants a single-shot atmospheric location image generated directly in Midjourney.
-- **HDR layout**: Always pair with `hdr_layout_instruction.md` in this directory for the 4-panel HDR grid specification.
+- **Layout selection**: early site topology → `master_plan_layout_instruction.md`; shot-planning camera station → `hdr_layout_instruction.md`; mood/façade exploration → a single establishing view via `midjourney.md` or the selected renderer adapter.
 - **Scale is critical in locations**: Always include at least one scale reference element (doorway, vehicle, streetlight) in the output prompt. Environments without scale cues feel like miniature dioramas.
 - **For interior locations**: Add ceiling height, room dimensions, and contained/spacious feel to Step 4's spatial layer map.
 
