@@ -1,20 +1,22 @@
 ---
 name: prompts-structure
-description: 根据自然语言、图片和剧本自动选择提示词结构并调用可用生成工具。适用于提取人物或背景成概念图、电影静帧、分镜图、关键帧、图片生成单镜头视频，以及人物图加场景图和镜头表或剧本生成视频；也支持只写或评估提示词。Defaults to GPT images and Seedance video; explicit model choices override defaults.
+description: 根据自然语言、图片和剧本选择提示词结构并调用可用生成工具，覆盖概念图、静帧、故事板、关键帧、单镜和 sequence 视频，也支持只写或评估提示词。优先沿用当前项目和用户确认的模型/工作流；未设定时按当前可用工具选择并说明。
 ---
 
 # Prompts Structure
 
 Turn the user's intended deliverable into a finished image/video or a production-ready prompt. The user does not need to name a template, route, or model.
 
-## Non-negotiable defaults
+## Model selection
 
-- Image request with no model named: use **GPT image generation** and the GPT variant of the selected architecture.
-- Video request with no model named: use **Seedance** and the Seedance shot or sequence architecture.
-- An explicit model choice overrides these defaults. Never silently render with a different model.
+- First follow the current project's documented model/workflow preference, then the user's active session preference.
+- For a new project without a model preference, inspect the available generation tools and current app workflow; select a compatible option and state the choice. Do not assume an old project's default applies to every project.
+- An explicit model choice overrides any default. Never silently render with a different model.
 - If the user asks to create, generate, render, extract into, or make media, build the prompt internally and invoke the compatible generation tool when one is available. Do not stop at showing the prompt.
 - If the user explicitly asks for a prompt, template, rewrite, evaluation, or analysis, return text only unless they also ask to generate.
 - If the requested renderer is unavailable, do not claim generation succeeded. Return the ready-to-run prompt and state which renderer/tool is missing.
+
+`_archive/` files are historical snapshots, not active templates. Read them only when the user asks to recover or compare an archived structure.
 
 ## Route before writing
 

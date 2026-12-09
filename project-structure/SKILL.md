@@ -107,24 +107,19 @@ description: Universal file structure & naming conventions for Denny's AI short-
 ## 工作流管线（文件流向）
 
 ```
-world_view/（世界观视觉宪法）
-  → concept/（角色/实体/场景/道具/VFX 概念设计）
-  → scenes/{N}/layout/（Blender 白模，纯空间参考）
-  → scenes/{N}/storyboard/（分镜：生成视频前确认每个镜头；可直接作视频参考）【可选】
-      └── image/（单镜、多镜与复杂特效状态板统一归档）
-  → scenes/{N}/keyframes/（关键帧与镜头专用参考图，按用途分类）
-  → scenes/{N}/sequence/video/{SHOT_ID}/（按镜头归档的视频版本与 QA 抽帧）
-  → export/（剪辑成片）
+项目盘点与故事/剧本
+  → world_view/（需要时确定世界观视觉方向）
+  → concept/（角色/实体/场景/道具/VFX 概念锚点）
+  → scenes/{N}/（场次、镜头表和生产资产）
+      → storyboard/（可选：布局、动作阶段或复杂特效状态）
+      → keyframes/（正式镜头画面与镜头专用参考）
+      → sequence/video/{SHOT_ID}/（视频版本与 QA 抽帧）
+      → sequence/audio/（对白、音乐、音效和 stems）
+      → sequence/edited/（剪辑版本与工程）
+  → export/（检查并交付的成片）
 ```
 
-**模型分工**（通用）：
-| 模型 | 用途 |
-|------|------|
-| Gemini 2.5 Flash | 概念设计 + keyframes 的 t2i/i2i（定型主力） |
-| GPT | 概念设计 + keyframes 的 t2i/i2i（需 hygiene 规则防脏图） |
-| Jimeng 即梦 | i2i keyframes（视频输入用，中文 prompt） |
-| Midjourney | t2i 概念/世界观（9 景成套产出） |
-| Seedance | 序列视频生成 |
+具体项目的图像/视频/音频模型不在通用目录规则里固定。以用户选择和项目现行约定为准；开始生成前核对目标应用当前支持的输入、尺寸/时长、参考图、锁帧、任务查询和输出路径，并读取对应提示词模板与执行适配说明。
 
 ## Storyboard 定位
 
@@ -133,20 +128,20 @@ world_view/（世界观视觉宪法）
 1. **视频生成前的镜头确认**：在生成视频前确认每个镜头的情况（构图/内容/衔接），是镜头规划的预览工具
 2. **直接作为参考生成视频**：storyboard 图可以直接作为 reference 输入视频模型生成视频
 
-**注意（历史教训）**：B&W 线稿对视频模型有「角色外观污染」风险——线稿画得越好，模型越容易把线稿特征当成角色外观。因此：
+**注意（历史经验）**：线稿故事板只表达镜头布局和动作，视频模型仍可能把线稿形状当成角色/场景外观。因此：
 - 作为镜头确认/规划工具 → 无碍，放心用
 - 直接作为视频生成参考 → 注意角色外观漂移风险，必要时叠加 `concept/` 全彩角色图约束
-- 空间关系参考仍以 Blender 白模（`layout/`）为准，storyboard 与白模互补不冲突
+- 若项目有 Blender/空间白模，以其约束拓扑和位置；没有白模时，以已确认场景概念、镜头空间计划和前后镜连续性共同确定空间，不强制新增 Blender 环节。
 
 ## 使用方式
 
-1. **新项目**：按「通用目录结构」初始化空目录 + 写 `PROJECT.md`；若世界观已有其他剧本，`world_view/` + `concept/` 直接复用，只新增 `script/` 剧本文件和自己的场次
+1. **新项目**：按「通用目录结构」初始化目录并写 `PROJECT.md`；若世界观已有其他剧本，核实后复用 `world_view/` + `concept/`，只新增自己的剧本和场次
 2. **命名**：所有新文件按「命名规范」生成
 3. **找文件/放文件**：按目录结构定位；不确定时读项目自己的 `PROJECT.md`
-4. **参考实现**：`references/复生协议_案例.md` 是完整落地案例（真实项目，含命名细节和踩坑记录）
+4. **全流程案例**：技能库根目录 `case-studies/rebirth-protocol.md` 记录《复生协议》的制作过程经验；只复用方法，不继承其具体设定和工具偏好。
 
 ## References
 
-- `references/复生协议_案例.md` — ★ 复生协议落地案例（目录注释 + 命名细节 + 关键文件 + legacy 踩坑）
-- `references/复生协议_full-tree.md` — 复生协议完整文件树（自动生成，332 条）
+- `references/复生协议_案例.md` — 《复生协议》的目录实例与遗留结构说明；具体文件树可能过期，以项目 `PROJECT.md` 和当前文件为准
+- `references/复生协议_full-tree.md` — 自动生成的历史文件树，仅在查旧目录时读取
 - `scripts/generate_tree.py` — 重新生成 full-tree（`python3 scripts/generate_tree.py --project-path <项目路径>`）
