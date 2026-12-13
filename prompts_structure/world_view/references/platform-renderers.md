@@ -32,6 +32,8 @@ Recommended order:
 [scene] --ar [ratio] [--sref value] [--profile value] [--stylize value] [--v value] [--hd] --no [simple exclusions]
 ```
 
+For world-view prompts, append the required Draft parameter at the very end: `--draft`. The complete suffix must therefore end with `--draft`, including prompts that use `--no` exclusions. Omit it only when the user explicitly requests a non-Draft/final render.
+
 Validate current platform syntax when tools or documentation are available; platform parameters are time-sensitive.
 
 ## Nano Banana

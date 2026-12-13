@@ -122,8 +122,8 @@ MJ has NO negative prompt field. Do NOT write negative blocks anywhere in or aft
 **When to use:** ONLY for scenes with visible human faces at risk of IP character contamination. Do NOT use for landscape-only, creature-only, object-only, or face-not-visible shots.
 
 ```yaml
-有人物面部: --ar 16:9 --stylize 250 --v 8.2 --no known anime character faces
-无人面部/纯场景: --ar 16:9 --stylize 250 --v 8.2
+有人物面部: --ar 16:9 --stylize 250 --no known anime character faces --draft
+无人面部/纯场景: --ar 16:9 --stylize 250 --draft
 ```
 
 **Quality control is achieved through backbone density**, not exclusion lists. `hand-drawn anime keyframe` + `watercolor-wash` + `fine etching-like linework` already removes photorealism, 3DCG, and flat moe. The `--no` only catches the one thing backbone can't: IP character face invasion.
@@ -133,8 +133,8 @@ MJ has NO negative prompt field. Do NOT write negative blocks anywhere in or aft
 ## MJ Parameters
 
 ```yaml
-通用: --ar 16:9 --stylize 250 --v 8.2
-有人物面部: --ar 16:9 --stylize 250 --v 8.2 --no known anime character faces
+通用: --ar 16:9 --stylize 250 --draft
+有人物面部: --ar 16:9 --stylize 250 --no known anime character faces --draft
 ```
 
 **Note on Niji**: `--niji 6` produces purer anime/illustration output. For the example style (hard lighting + expressive linework hybrid), `--v 8.2` is recommended. If results are too photographic for your chosen style, switch to `--niji 6`.

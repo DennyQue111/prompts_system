@@ -2,6 +2,14 @@
 
 This adapter records transport and runtime behavior for the `ai_image_video_generator` RunningHub integration. Prompt wording remains in `prompts_structure/shot/minimax.md` or `prompts_structure/sequence/minimax.md`.
 
+## 本机调用与用户归属（默认路径）
+
+在 `ai_image_video_generator` 本地后端中执行时，优先在 Python 内直接调用 `get_runninghub_client().submit_pika_video(...)`，任务完成前通过同一客户端 `query_task(...)` 查询；拿到 task ID 后用 `save_runninghub_task(task_id, user_id)` 写入当前项目账户。此路径使用后端 `backend/.env` 的既有 RunningHub 连接，不需要用户提供、输入或重复确认 AI Image Video app 的 API Key。独立脚本运行时显式 `dotenv.load_dotenv(backend/.env)`；凭证只供本地客户端使用，不输出、不写入 prompt/manifest。
+
+调用前从 app 用户库读取目标用户记录，并设置 `REQUEST_USER` context。它控制参考图访问、任务归属和输出缓存；XM16 通常使用 `dennyque`。生成图必须在该用户可访问的 app cache 下，或经 app 正式素材 resolver。授权直调本地后端不等于可以绕过账户归属检查。
+
+若独立 Python 对配置、缓存、用户数据库或任务进程的访问被 sandbox/ACL 拒绝，先对具体本机操作申请提升权限（`require_escalated`）并重试；不要因此询问用户再提供 API Key。提升后仍失败时，报告明确失败阶段与错误。只有后端 `.env` 确实缺少 RunningHub 服务端配置，或用户指定必须使用但未运行的活跃 HTTP 路由时，才说明配置/服务问题。这里的“不需要 API Key”指不需要 app 用户 API Key；RunningHub 客户端自身仍按后端已有 `.env` 配置认证。
+
 ## Endpoint and configuration
 
 - Use the RunningHub **AI App** endpoint: `POST https://www.runninghub.cn/openapi/v2/run/ai-app/{app_id}`.

@@ -67,6 +67,18 @@ description: 调度剧本到成片的镜头级生产流程，管理阶段顺序�
 
 遵守 [references/retry-policy.md](references/retry-policy.md)。系统性故障排除前不继续提交；内容跑偏时改对应素材或约束后有限重试；达到重试上限后记录 blocked，不把未通过质检的视觉锚点送入视频阶段。
 
+### 本机 ai_image_video_generator 的 RunningHub MiniMax 提交（强制）
+
+当用户要求用本机 `ai_image_video_generator` 的 RunningHub MiniMax/Pika 工作流生成视频时，默认通过后端 Python 函数直调，不走 HTTP 登录/API-Key 身份校验路由：加载 `backend/.env` 后调用 `services.runninghub_client.get_runninghub_client().submit_pika_video(...)`，再调用 `services.auth_store.save_runninghub_task(task_id, user_id)` 登记任务归属，并用该客户端的 `query_task(...)` 轮询和缓存结果。引用及输出需放在目标用户上下文中（通过 `REQUEST_USER` 设置用户记录，常用项目账户 Dennyque）；具体函数和字段以当前仓库为准。
+
+- 此路径不要求用户提供或重复确认 app 的登录 API Key。`RUNNINGHUB_API_KEY` 与 `RUNNINGHUB_PIKA_APP_ID` 只从后端 `.env` 在本机进程读取，严禁输出、写入项目日志或请求记录。
+- `REQUEST_USER` 不可省略：图片 resolver、任务登记及输出缓存都依赖账号上下文。按 app DB 的现有用户记录选定目标账户；不得绕过归属检查、伪造账户 ID 或把任务记到默认/管理员账号。
+- `.env` 仅由 app manager 自动加载时，独立 Python 进程需显式 `dotenv.load_dotenv(<backend>/.env)`。不得因独立脚本未继承环境变量就判断服务未配置或向用户索要 Key。
+- 新参考图须先放入目标账户可解析的缓存路径，或使用当前 `_resolve_image_data` 明确支持的本地/远程路径；核实实际图像字节后才提交。上传失败先检查 `REQUEST_USER`、账户缓存权限和 resolver。
+- 若 Python 直接访问账户缓存、app DB、`.env`、本机 HTTP 状态或运行中后端遇到 sandbox/权限拒绝，对具体本机操作申请提升权限（`require_escalated`）后重试；不要重复无提升权限的相同访问，也不要要求用户再次解释本地 app 可直接调用。
+- 成功返回 task ID 后立即写入所属账户，并保存安全的请求元数据（提示词、图序、尺寸、时长、FPS、任务 ID；不含凭证）。按环境加载 → user context/资产解析 → RunningHub 上传 → AI App 提交 → 查询/下载定位错误，不用未知路由替换 RunningHub AI App。
+- 每次生成后用 `ffprobe` 核实真实宽高、帧率、帧数、时长和音轨，再归档到项目目录和更新工程记录。声称竖屏前必须确认实际输出为目标 9:16 画幅。
+
 ## 执行纪律
 
 - 时长、尺寸、参考图数量、帧率和锁帧方式均依目标视频模型/应用的已核实限制与用户要求，不设置跨模型的固定默认值。

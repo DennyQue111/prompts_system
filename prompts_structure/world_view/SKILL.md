@@ -72,6 +72,7 @@ When the user intends to copy each prompt directly into Midjourney:
 - Treat the shared Backbone/style block at the top as a visual reference and style guide, not as a hidden variable. Each executable prompt must still be semantically self-contained.
 - Never use context-dependent phrases such as `the same young man`, `the same character`, `as above`, `as before`, `this weapon`, or `the previously shown scene`. Repeat the necessary identity, costume, weapon, and setting descriptors in that prompt.
 - Put the complete Midjourney parameter string at the end of every executable prompt, even when the same parameters are shown in the shared parameter reference block. This makes every line independently copy-pasteable.
+- Always append `--draft` to every executable Midjourney world-view prompt. Treat Draft mode as required for initial world-view exploration; do not omit it unless the user explicitly asks for a non-Draft/final render.
 - Use `--ar 16:9` as the default world-view and concept-art ratio unless the user specifies another ratio.
 - Do not include `--p` by default. The user may configure Personalization in the Midjourney Create page, so omit it from prompt text unless the user explicitly asks for a literal `--p` parameter. Likewise, include `--sref`, `--profile`, model, stylize, and other optional parameters only when the user explicitly supplies or requests them.
 
