@@ -14,6 +14,14 @@ description: Universal file structure & naming conventions for Denny's AI short-
 - `scenes/` 放生产（镜头怎么拍）→ 下游
 - 世界观看全局，script 定剧情，export 收成片
 
+## 前期设计开发与正式概念资产
+
+`design_development/` 用于剧本和世界观基础上的前期视觉设计探索。它记录用户提供的参考图、剧情需求分析、设计取舍、探索提示词、探索图和审阅意见，帮助回答“为什么这样设计、是否适合故事和环境”。可按内容建立 `character/`、`location/`、`entity/`、`prop/` 等分类。角色群像可作为一个整体条目管理，不要求每名背景角色都建立独立档案。
+
+`design_development/` 的图属于探索资产，可能包含尚未确认的提案。确认后再将稳定、简洁、适合生成镜头素材的视觉锚点整理到 `concept/`。`concept/` 保存已确认或用于生产约束的角色、场景、实体、道具和特效设计。项目只服务一个短片时，前期探索可以放在该项目目录；多个剧本共享的世界级正式设计放在世界项目的 `concept/`。
+
+前期设计图不采用统一版式。按需要解决的问题组织内容，例如角色辨识、群像差异、空间结构、路线调度、关键道具关系或光线氛围。各视图之间需保持身份、空间拓扑、比例和材质连续。
+
 ## 世界观与剧本的关系
 
 **世界观是容器，剧本是容器里的故事。**
@@ -40,6 +48,11 @@ description: Universal file structure & naming conventions for Denny's AI short-
 ├── world_view/                 ← 世界观视觉宪法（世界级资产，多剧本共享）
 │   ├── prompts/                ← ★ 主目录（世界观/MJ 提示词，中英双语）
 │   └── images/                 ← 世界观参考图（按幕或主题分子目录）
+├── design_development/         ← 前期设计开发（剧本驱动的角色/群像/场景/实体探索）
+│   ├── design_brief_v001.md    ← 设计依据、参考分析、已选方向与待确认项
+│   ├── character/{name}/       ← 单角色或角色群像的探索图与提示词
+│   ├── location/{name}/        ← 地点空间、氛围、路线与结构探索
+│   └── entity/{name}/          ← 非人实体等剧情资产的探索
 ├── concept/                    ← 概念设计（世界级资产，多剧本共享；每项 = 一个文件夹）
 │   ├── character/{名字}/       ← SOUL.md（灵魂定义）+ image/ + prompt/
 │   ├── entity/{name}/          ← 非人实体：image/ + prompt/ + reference/

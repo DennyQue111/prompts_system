@@ -13,12 +13,13 @@ description: 调度剧本到成片的镜头级生产流程，管理阶段顺序�
 - 用户提供现成短视频素材并要求据此制作不同版本的 TikTok 产品视频时，另读 [`references/tiktok-product-video-from-footage.md`](references/tiktok-product-video-from-footage.md)，按其中的素材分析、卖点证据边界、改编、资产制作和交付步骤执行。
 - 对剧情/动作连续性要求低、以产品和简短使用演示为核心的 TikTok 产品视频，可评估使用 [`references/tiktok-product-sequence.md`](references/tiktok-product-sequence.md) 的 sequence 轻量模式；满足适用条件时允许按整段或 A/B 段一次提交，而不是逐镜提交。该模式仍执行剧本、镜头规划、资产职责、生成后质检和记录要求。
 - 现有视频提示词结构：连续单镜路由到 `prompts_structure/shot/<model>.md`；含剪辑的 sequence 路由到 `prompts_structure/sequence/<model>.md`。MiniMax 和 Seedance 的提示词差异只维护在各自模板里。
+- When the screenplay and world have a working draft but character/location design is not approved, use [`screenplay-development/references/design-concept-development.md`](../screenplay-development/references/design-concept-development.md) for narrative-driven early design: extract story requirements, analyze user-selected references, explain keep/adjust/new decisions, and create annotated exploration boards. Only after review derive production concepts for keyframe/video generation.
 
 当用户要求复盘已有镜头或初剪，先按 [editing-review/SKILL.md](../editing-review/SKILL.md) 检查成片并形成修改清单；新增或重做镜头再回到本流程。
 
 ## 生产流程
 
-本 skill 从已存在的故事/剧本与场次镜头计划进入媒体生产。接手时先复核项目与镜头表的最新状态；若镜头表不存在，或用户修改剧情使镜头意图失效，先路由到 [`shot-planning/SKILL.md`](../shot-planning/SKILL.md)，再回来生成。按阶段推进并记录；可以跳过不需要的视觉资产阶段，但不得跳过必要的创作确认和质量检查。用户已明确确认/授权的内容不重复询问。
+本 skill 从已存在的故事/剧本和世界观设定进入视觉生产。阶段顺序为：**世界观与剧情设定 → 前期设计概念 → 用户审阅/确认 → 生产概念图 → 镜头规划 → 故事板或关键帧 → 视频**。前期设计概念用于回答设计为什么成立，按 `screenplay-development/references/design-concept-development.md` 提取剧情需求、审阅用户参考、提出取舍并制作探索板；用户确认前期方向后，才把稳定造型整理为可直接供图像/视频模型使用的生产概念图。生产概念图须按 `prompts_structure/concept/` 对应角色、实体、场景或道具结构制作，不能以单张气氛图或探索板替代；角色/实体参考图按该类型的视频参考版式组织，场景依设计问题选择整体平面、剖面或单视图。概念锚点完成后，路由到 [`shot-planning/SKILL.md`](../shot-planning/SKILL.md) 建立或复核镜头表，再制作故事板/关键帧。接手时复核项目最新状态；用户已确认/授权的内容不重复询问。
 
 ### TikTok 产品视频（素材改编项目）
 
@@ -43,7 +44,7 @@ description: 调度剧本到成片的镜头级生产流程，管理阶段顺序�
 
 当一个连续叙事/视觉段落超过模型单次生成时长，必须逐批续接；不可把原故事板帧序列原样重复到下一批。按 [references/long-video-continuity.md](references/long-video-continuity.md) 执行：下一批第一张参考图必须是上一批**最终剪辑版**实际尾帧，原来占该位置的故事板图由此替换；随后只接入尚未覆盖的故事板帧。提交前查看尾帧，并以它实际呈现的构图、主体状态和动作写下一批提示词。生成后检查接缝两侧的画面；若不连贯，先修正输入/提示词或制作桥接段，不可仅凭任务成功就视为通过。
 
-## 模型路由
+## 生成视频的声音约束\r\n\r\n若用户要求无背景音乐，所有视频生成提示词（逐镜或 sequence）必须明确写明：**不要生成背景音乐/配乐；只保留剧情明确需要的人声、对白、环境声与动作音效**。不得仅把音乐字段留空；在 MiniMax 的音乐字段写“—（无背景音乐）”，并在声音设计中逐项写出所需人声和音效。提交后检查输出音轨，确认没有自动生成的背景音乐。\r\n\r\n## 模型路由
 
 | 视频模型 | 提示词结构 | 执行说明 |
 |---|---|---|
@@ -86,3 +87,5 @@ description: 调度剧本到成片的镜头级生产流程，管理阶段顺序�
 - 开工先核实所选应用和渲染后端状态；若不可用，保留计划与素材并报告，不提交任务。
 - 不把单镜生成接口称为完整自动化编排器。采用逐镜制作路线时，应逐镜提交、检查并回填状态；采用已核实适用的 TikTok sequence 轻量模式时，按段提交并记录每段状态、提示词和资产顺序。
 - 新素材及输出路径遵循目标应用和项目当前约定；写入 JSON 前确认文件存在、URL 可访问。
+
+
