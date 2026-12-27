@@ -71,7 +71,7 @@ description: Universal file structure & naming conventions for Denny's AI short-
 │       │       ├── singles/    ← 单镜头正式关键帧
 │       │       ├── entity_refs/← 镜头专用实体形态/尺度参考
 │       │       └── process_refs/← 非故事板式的辅助特效/形态参考
-│       ├── layout/             ← Blender 白模 .blend + 空间位置参考
+│       ├── layout/             ← Sculta .sculta/.glb/预览/蓝图 + 空间位置参考；复杂编辑需要时可用 Blender .blend
 │       ├── frameRef/           ← 全彩单帧 look reference（prompt/）【可选】
 │       ├── location/           ← 场景设计：images/ + prompts/ 【可选】
 │       ├── sequence/           ← 镜头视频生成记录与成片

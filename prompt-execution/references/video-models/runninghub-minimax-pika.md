@@ -45,6 +45,12 @@ The request body uses `nodeInfoList`, `instanceType: "default"`, `usePersonalQue
 - This Ref2VA route uses ordered reference images and prompt conditioning; the first reference image guides the opening but is not a guaranteed hard first-frame lock. Explicitly describe continuation from the observed tail frame, then inspect the next clip's opening frames against it.
 - Keep `<Picture N>` numbering aligned with this per-batch reference list after replacing/reordering images. Extract the handoff frame only after the prior clip has been normalized/trimmed to its final timeline edit; record the handoff image and source clip in the batch manifest.
 
+## 故事板箭头污染检查
+
+- 对爱心投递、撒花/花瓣下落、角色升降和拥抱等有方向性运动的镜头，检查实际提交的文字和所有参考图，尤其是故事板线稿中的运动箭头、轨迹线、指示符。方向用自然语言描述物体自身的运动与重力，不用箭头符号或让示意标记成为画面元素；如参考图中有标记，优先在提交前生成无箭头的参考版本，保留原始故事板与修改记录。
+- MiniMax 的实际视频生成提示词中，不要出现“箭头”、arrow 或其他具体示意符号的名称，负面约束中也不要提及；不要写“禁止箭头”之类的句子。此约束优先于通用的“针对已观察问题写负面约束”习惯。方向使用主体运动、起点、终点、速度和重力等正向描述表达。提交前清理参考图中的运动指示符，并检查最终发送的完整 prompt（含模板、系统附加语句和负面词）确保未出现这些名称；成片仍需检查。若仍出现，核对参考图和实际请求后调整输入或重试。这里记录的是用户此前的测试经验，不能保证模型一定不会生成。
+- 项目 XM16 曾反馈多个方向性动作镜头出现箭头；检索到 HEA_0020 v006 提示词已明确禁止箭头，因此现有证据不足以把原因归为文字指令或 MiniMax 模型本身。参考图污染和模型生成均是待核实的可能性，记录实际证据，不把个案写成模型必然规律。
+
 ## Restart behavior
 
 After changing the backend implementation or `backend/.env` app ID, restart the backend so its loaded code/config matches the published API. Direct calls to RunningHub can be used for diagnosis, but production submissions should use the local route so its webhook and output caching behavior remain consistent.
