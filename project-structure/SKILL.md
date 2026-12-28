@@ -71,7 +71,9 @@ description: Universal file structure & naming conventions for Denny's AI short-
 │       │       ├── singles/    ← 单镜头正式关键帧
 │       │       ├── entity_refs/← 镜头专用实体形态/尺度参考
 │       │       └── process_refs/← 非故事板式的辅助特效/形态参考
-│       ├── layout/             ← Sculta .sculta/.glb/预览/蓝图 + 空间位置参考；复杂编辑需要时可用 Blender .blend
+│       ├── layout/             ← 场景空间结构参考 + Sculta .sculta/.glb/各向预览/蓝图；复杂编辑需要时可用 Blender .blend
+│       │   ├── structure_reference/ ← 整体透视、尺寸俯视、立面/剖面、人物比例与结构假设
+│       │   └── sculta_v001/     ← 对照通过的生产 layout 与视图导出（按版本递增）
 │       ├── frameRef/           ← 全彩单帧 look reference（prompt/）【可选】
 │       ├── location/           ← 场景设计：images/ + prompts/ 【可选】
 │       ├── sequence/           ← 镜头视频生成记录与成片
@@ -124,6 +126,9 @@ description: Universal file structure & naming conventions for Denny's AI short-
   → world_view/（需要时确定世界观视觉方向）
   → concept/（角色/实体/场景/道具/VFX 概念锚点）
   → scenes/{N}/（场次、镜头表和生产资产）
+      → layout/structure_reference/（需要空间锁定时：场景三维结构参考）
+      → layout/sculta_vNNN/（Sculta layout 对照校准）
+      → layout/shot_blocking/（逐镜演员/道具/相机位置及机位图；如项目需要）
       → storyboard/（可选：布局、动作阶段或复杂特效状态）
       → keyframes/（正式镜头画面与镜头专用参考）
       → sequence/video/{SHOT_ID}/（视频版本与 QA 抽帧）
@@ -145,6 +150,7 @@ description: Universal file structure & naming conventions for Denny's AI short-
 - 作为镜头确认/规划工具 → 无碍，放心用
 - 直接作为视频生成参考 → 注意角色外观漂移风险，必要时叠加 `concept/` 全彩角色图约束
 - 若项目有 Blender/空间白模，以其约束拓扑和位置；没有白模时，以已确认场景概念、镜头空间计划和前后镜连续性共同确定空间，不强制新增 Blender 环节。
+- 对结构和比例影响明显的重复场景，应先完成 `layout/structure_reference/` 多视图结构校准，再完成 Sculta layout 和逐镜机位 blocking；机位图只约束画面空间，不作为角色/场景外观设计来源。
 
 ## 使用方式
 

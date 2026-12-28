@@ -23,6 +23,7 @@ description: 统筹 AI 影视项目从创意、剧本和分镜，到视觉开发
 | 视觉风格与世界观参考 | [`prompts_structure/world_view/SKILL.md`](prompts_structure/world_view/SKILL.md)、[`style-profiles/`](style-profiles/) | 可复用的视觉方向与风格锚点 |
 | 新建/整理项目目录与命名 | [`project-structure/SKILL.md`](project-structure/SKILL.md) | 项目目录、命名规则与项目索引 |
 | 从剧本拆场次、拍点和镜头 | [`shot-planning/SKILL.md`](shot-planning/SKILL.md) | concepts 与 shot breakdown |
+| 先校准场景空间，再制作镜头机位/故事板 | [`scene-spatial-design/SKILL.md`](scene-spatial-design/SKILL.md) → `prompt-execution` | 多视图三维结构参考、Sculta 对照通过的空间 layout、逐镜机位图 |
 | 组织图片/视频提示词 | [`prompts_structure/SKILL.md`](prompts_structure/SKILL.md) | 对应交付物和模型的提示词 |
 | 生成概念图、故事板、关键帧和视频 | [`prompt-execution/SKILL.md`](prompt-execution/SKILL.md) | 已检查并归档的生成资产 |
 | 查看成片、时间线、缺镜与节奏 | [`editing-review/SKILL.md`](editing-review/SKILL.md) | 按优先级排列的剪辑/补拍方案 |

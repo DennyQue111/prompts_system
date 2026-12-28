@@ -2,6 +2,8 @@
 
 Use this workflow whenever a production scene needs a spatial blockout for staging, camera planning, or continuity. Sculta is the default layout modeler for this workflow. Do not wait for the user to ask for Sculta by name.
 
+When the scene's structure, proportions, or furniture positions are not already dimensioned and approved, run [`../../scene-spatial-design/SKILL.md`](../../scene-spatial-design/SKILL.md) first. The structural reference package is the comparison target for Sculta; do not begin detailed layout from a mood/concept image alone and silently invent its plan. Once the Sculta layout passes that comparison, use it for shot blocking. A shot blocking render is a spatial camera reference only and must be paired with approved appearance concepts for storyboard/keyframe generation.
+
 ## What Sculta does
 
 Sculta is an independent local modeling tool. Its native CLI evaluates Sculta-Pipe scripts and exports GLB geometry, a renderer preview, and a technical SVG blueprint. It does not inspect reference images or infer a room automatically. The agent interprets the approved concepts and story needs, writes the spatial model script, runs Sculta, reviews the outputs, and revises the script when needed.
@@ -38,6 +40,8 @@ Use a readable production blockout, comparable to PKQ01 Sculta Layout v002: accu
 
 3. Inspect the CLI result and open the preview and blueprint. Strict manifold success only confirms mesh validity; it does not prove that layout proportions, access paths, clearances, or design intent are right. Review critique warnings and distinguish intentional assembly contacts from actual blocking errors. Revise and re-export if the approved room anchors or action paths are obscured or contradictory.
 4. Save the script, GLB, PNG, SVG, and a short layout note together under the scene's `layout/` directory. Keep prior versions; do not overwrite an approved layout. Record binary version, units, provisional assumptions, review findings, and known limitations.
+
+Sculta authors geometry Z-up; GLB export converts `(x, y, z)` to glTF Y-up `(x, z, -y)`. AI Image Video Director Stage stores DCC Z-up vectors and maps them internally as `(x, z, y)`. For separately exported components placed back into a Sculta-authored room, use Director Stage object positions `[x, -y, z]` from the Sculta source coordinates, and set the camera side accordingly. Confirm the environment and component previews agree before saving.
 
 ## Add it to Free Canvas Director Stage
 

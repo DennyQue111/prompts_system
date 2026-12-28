@@ -52,6 +52,8 @@ When the user provides reference images (character concept sheets, location conc
   Use as environment reference across all frames. Maintain consistent architecture, lighting, and atmosphere.]
 ```
 
+When a 3D camera-blocking render is included, declare it separately and explicitly as a **spatial/layout-only reference**. It controls camera projection, framing, screen positions, scale relationships, and occlusion. It does not control character design, prop design, materials, palette, lighting style, or final render style. Include the corresponding approved character/entity/prop and location concept references in the same generation request whenever available. The camera-blocking render must never be the sole visual reference for a final storyboard frame if approved design concepts exist.
+
 - One line per reference image, with `@image filename — <role>: <description>.` format.
 - State clearly what the reference is for (character design / environment / lighting / mood) and what to maintain from it.
 - If no reference images are provided, skip this section entirely — describe characters and environment from the prompt's scene context.
